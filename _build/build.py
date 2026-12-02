@@ -142,12 +142,12 @@ HOME_LD = LD(ORG, {"@type": "WebSite", "@id": SITE + "/#site", "name": "TOMfit.a
 
 # ------------------------------------------------------------------ APP
 S = [
- ('walk', 'walk', 'Walk', 'TOMfit promotes brisk walking – a moderate-intensity form of walking: 100 steps a minute or more, around 4–5 km/h (2.5–3 mph). One big button starts your walk.',
-  ['Start and pause your walk with one button', 'Walking time, brisk minutes, distance, steps and speed', 'Simple daily goals: 30 min, 2 km, 3,000 steps – change them in Settings', 'Brisk walking means 100 or more steps a minute, around 4–5 km/h (2.5–3 mph)'],
-  ['01_walk'], 'people-walk', 'Brisk walking is a moderate-intensity form of walking. The WHO recommends 150–300 minutes a week. Keep an eye on your pace: 100 or more steps a minute, around 4–5 km/h (2.5–3 mph). TOMfit starts you at the easier end.'),
+ ('walk', 'walk', 'Walk', 'TOMfit promotes brisk walking – a moderate-intensity form of walking: 100 steps a minute or more, around 4–5 km/h (2.5–3 mph). Tap start walking and TOMfit does the rest.',
+  ['Start your walk with one tap – pause or stop any time', 'Walking time, brisk minutes, distance, steps and speed', 'Simple daily goals: 30 min, 2 km, 3,000 steps – change them in Settings', 'Walking for 50+: the benefits of 30 minutes a day and 150–300 minutes a week', 'Progress for today, this week and the last 12 weeks'],
+  ['01_walk', '11_walk_50plus', '02_walk_progress_charts'], 'people-walk', 'Brisk walking is a moderate-intensity form of walking. The WHO recommends 150–300 minutes a week. Keep an eye on your pace: 100 or more steps a minute, around 4–5 km/h (2.5–3 mph). TOMfit starts you at the easier end.'),
  ('health', 'health', 'Health', 'Keep your important numbers in one place and see at a glance whether you are going in the right direction.',
-  ['Record your blood glucose', 'Record your blood pressure and pulse', 'Record your weight – BMI is worked out for you', 'Log your fasting time between last and first meal', 'A health report to show your doctor'],
-  ['03_health', '04_health_report'], 'people-health', 'I check my blood glucose and blood pressure at least once a day, I keep an eye on my weight and BMI, and I like to check the time between my last and first meal – all to be sure I am going in the right direction.'),
+  ['Record your blood glucose', 'Record your blood pressure and pulse', 'Record your weight – BMI is worked out for you', 'Log your fasting time between last and first meal – with a plain-English guide to intermittent fasting', 'A health report to show your doctor', 'Each panel opens with one tap – only what you need, nothing more'],
+  ['03_health', '10_fasting', '04_health_report'], 'people-health', 'I check my blood glucose and blood pressure at least once a day, I keep an eye on my weight and BMI, and I like to check the time between my last and first meal – all to be sure I am going in the right direction.'),
  ('meds', 'meds & supps', 'Medication & supplements', 'Your full list in one place, with the times you take them and a simple tick when it’s done.',
   ['Add a medication or supplement: name, dose and form', 'Up to 5 daily times, e.g. breakfast, lunch, bed time', 'Today’s checklist – tap “mark taken”', 'Choose days for items you don’t take every day', 'A printable list for your doctor or pharmacist'],
   ['05_meds', '06_meds_list'], 'people-meds-supps', 'It is not easy to remember all your medications and supplements. Your doctor or pharmacist asks “What do you take?” – and your mind goes blank. I know, because I had that problem too – but not any more. Register all your medications and supplements in the TOMfit app and have the full list in your pocket, ready when you need it.'),
@@ -155,7 +155,7 @@ S = [
   ['Daily core: chair squats, calf raises, wall push-ups and more', 'Kettlebell exercises twice a week', 'Count your reps against your own starting point', 'A safety page before you begin', 'Go at your own pace – no levels, no pressure'],
   ['07_exercise_daily_core_chair_squats', '08_exercise_kettlebell_swing'], 'people-exercises', 'The TOMfit app invites you to choose at least 3 very basic daily core exercises – 10 minutes at most – and at least 3 kettlebell exercises, 2–3 times a week. Read the safety notes and tips before you start. Charts show your progress.'),
  ('settings', 'settings', 'Settings', 'Make TOMfit yours. Keep only the parts you need and set goals that suit you.',
-  ['Switch off the parts you don’t need', 'Set your walking goals', 'Units set automatically – metric or imperial', 'Choose your kettlebell weight', 'All your data stays on your phone – back it up any time'],
+  ['Switch off any part you don’t need – walking, health logs, fasting, meds or exercises – and switch it back on any time', 'Set your own walking goals and change them as you progress', 'Units set automatically – metric or imperial', 'Choose your kettlebell weight', 'All your data stays on your phone – back it up any time'],
   ['09_settings'], 'people-settings', 'The TOMfit app is very flexible – it is designed to work for you and with you. Adjust your baseline goals, switch off any part of the app you don’t use, set your kettlebell weight, and more.'),
 ]
 def _tab(i, l, cls=''):
@@ -172,7 +172,8 @@ WEL = [('Walk, Health, Meds &amp; Supps, Exercises, Settings', 'The five parts o
 welcome = f'''<section class="sec wide" id="welcome" role="tabpanel" data-name="Welcome">
     <div class="col">
       <h2>Welcome to TOM<span style="color:#d99a00">fit</span></h2>
-      <p>TOMfit is a simple health companion for people aged 50+. The app promotes medium-intensity brisk walking; keeps your blood glucose, blood pressure, weight and BMI; holds your list of medications and supplements with personal reminders of when to take them; and encourages basic exercises to keep you strong. TOMfit collects no personal data – no complicated registration, no passwords and no logging in.</p>
+      <p><b>TOMfit is not just a walking app.</b> It is a complete first step to change – and to getting your health back under your control – made for people aged 50+. In one simple place you walk with purpose, keep your blood glucose, blood pressure, weight, BMI and fasting time, hold your full list of medications and supplements with reminders, and follow easy exercises to stay strong.</p>
+      <p><b>And it is flexible.</b> Use all of it or only the parts you need: switch any section off and back on, set goals that suit you, and change them as you progress. TOMfit collects no personal data – no registration, no passwords and no logging in. Your data stays on your phone.</p>
       <p>This website is your guide to the app and more. Here is what you will find:</p>
       <div class="wcards">{"".join(f'<a class="wcard{c}" href="{h}"><b>{t}</b><span>{d}</span></a>' for t, d, h, c in WEL)}</div>
       <p class="small">TOMfit is not a medical device. Our website and app are not designed to give medical advice, and it is NOT our intention to do so. If you have concerns about your health, please speak to your doctor.</p>
@@ -186,11 +187,11 @@ QA = [('Getting started', [
         ('How do I switch off a part I don’t use?', 'Settings &gt; page 1 – your app. Switch off walking, health, meds &amp; supps or exercises.'),
         ('Can I use TOMfit on an iPhone?', 'TOMfit is made for Android phones.')]),
       ('Walk', [
-        ('How do I start a walk?', 'On the Walk page, tap the big start button. Tap it again to pause.'),
+        ('How do I start a walk?', 'On the Walk page, tap start walking. Tap pause / stop to pause or finish.'),
         ('How do I change my walking goals?', 'Settings &gt; page 2 – your goals &gt; adjust your walking goals.'),
         ('Can I walk with the screen off?', 'Yes. TOMfit keeps counting your steps.'),
         ('How do I make distance and speed more exact?', 'Settings &gt; page 2 – your goals &gt; your step length.'),
-        ('Where do I see my walking progress?', 'On the Walk page, in the charts for today, this week and the last 12 weeks.')]),
+        ('Where do I see my walking progress?', 'Walk page &gt; progress: today, this week and the last 12 weeks.')]),
       ('Health', [
         ('How do I record my blood pressure?', 'Health page &gt; blood pressure &gt; add new entry.'),
         ('Where do I see my earlier results?', 'Health page &gt; recent logs.'),
@@ -201,7 +202,7 @@ QA = [('Getting started', [
         ('How do I add a medication or supplement to my list?', 'Meds &amp; Supps page &gt; add new entry. Type the name and choose the time.'),
         ('How do I get a reminder?', 'Choose a time for your item. TOMfit shows a reminder when it is due.'),
         ('Can I switch the reminders off?', 'Yes. Tap “reminder off” on the reminder, or switch them off in Settings.'),
-        ('How do I choose my kettlebell weight?', 'Settings &gt; page 2 – your goals &gt; adjust your preferred weight.'),
+        ('How do I choose my kettlebell weight?', 'Settings &gt; page 2 – your goals &gt; adjust your weight.'),
         ('Where do I find the exercise safety notes?', 'On the Exercises page, before you start.')]),
       ('Settings and your data', [
         ('How do I change between km and miles?', 'Settings &gt; page 1 – your app &gt; units.'),
