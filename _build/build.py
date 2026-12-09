@@ -131,7 +131,7 @@ FEATS = [('Walk', '01_walk', 'Time, distance, steps and speed, with simple daily
          ('Settings', '09_settings', 'Switch parts on or off, set your goals. Data stays on your phone.', 'settings')]
 steps = [('1', '', 'Register', 'Scan the QR code or email hello@tomfit.app. All we ask for is your first name, age and the Gmail address on your Android phone.'),
          ('2', '', 'Receive the app', 'We send you a link to install TOMfit from Google Play. The app is free of charge.'),
-         ('3', '', 'Use the app', 'Use it as you like, as much as you want, for 2 weeks.'),
+         ('3', '', 'Use the app', 'Use it as you like, as much as you want, for 2 weeks – and keep it on your phone for 3 weeks, while Google finishes its checks.'),
          ('4', '', 'Tell us what you think', 'After week 1 and week 2 we email you 3 short questions: what would you like to change, remove or introduce? Just reply.'),
          ('5', '', 'End of test', 'We consider all your feedback, make changes to the app and submit it to Google Play. We will let you know what we changed.'),
          ('6', ' y', 'Your reward', 'On the Official Launch Day you receive <b>1 full year of TOMfit free of charge</b>, as our thank you.')]
