@@ -489,6 +489,11 @@ page('legal.html', '/legal', 'Health Notice, Privacy & Terms | TOMfit.app',
      "TOMfit's health notice, privacy policy and terms of sale. Your app data stays on your phone. General information only – not medical advice.",
      'none', 'none', f'<main id="main" class="lg">{body}</main>\n')
 
+# ------------------------------------------------------------------ TEST GUIDE (reached only from the tester install email)
+TG_T = 'How to install TOMfit for testing | TOMfit.app'
+TG_D = 'Step-by-step guide for TOMfit testers: how to install the TOMfit application on an Android phone.'
+page('test-guide.html', '/test-guide', TG_T, TG_D, 'test', 'none', src_main('test-guide'), '<meta name="robots" content="noindex">\n')
+
 # ------------------------------------------------------------------ 404
 page('404.html', '/404', 'Page not found | TOMfit.app', 'This page does not exist on tomfit.app.', 'none', 'none',
      '''<main id="main" class="pg" style="text-align:center;align-items:center"><h1 class="h2">Sorry – that page is not here</h1><p class="lead">It may have moved. Try the menu above, or go back to the <a href="/">home page</a>.</p></main>\n''',
