@@ -14,7 +14,7 @@ RETURNS = {"@type": "MerchantReturnPolicy", "applicableCountry": POL_COUNTRIES, 
 SHIPPING = {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "GBP"},
             "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": c} for c in POL_COUNTRIES],
             "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}}
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "TOMfit.app", "alternateName": "TOMfit", "url": SITE + "/", "logo": SITE + "/img/logo.png", "email": "hello@tomfit.app", "sameAs": ["https://tomtech.news"], "hasMerchantReturnPolicy": RETURNS}
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "TOMfit.app", "alternateName": "TOMfit", "url": SITE + "/", "logo": SITE + "/img/logo-tomfit-app.png", "email": "hello@tomfit.app", "sameAs": ["https://tomtech.news"], "hasMerchantReturnPolicy": RETURNS}
 def LD(*nodes):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False) + '</script>\n'
 def CRUMB(*pairs):
@@ -60,7 +60,7 @@ def head(path, title, desc, extra=''):
 '''
 
 def header(page, pill):
-    nav = [('home', 'Home', '', '/'), ('test', 'Test TOM', 'fit', '/test-tomfit'), ('app', 'The App', '', '/#walk'),
+    nav = [('home', 'Home', '', '/'), ('test', 'Test TOM', 'fit', '/test-tomfit'), ('app', 'The App', '', '/the-app'),
            ('info', 'Info-Bank', '', '/info-bank'), ('tools', 'Tools', '', '/tools'), ('shop', 'Shop', '', '/shop'), ('puzzles', 'Puzzles', '', '/puzzles')]
     navh = ''.join(f'<a href="{h}" class="navl{" on" if k == page else ""}"{" aria-current=\"page\"" if k == page else ""}>{a}{f"<span class=\"py\">{b}</span>" if b else ""}</a>' for k, a, b, h in nav)
     pills = [('app', 'TOM', 'fit', ' app', '/'), ('info', 'Info-Bank', '', '', '/info-bank'), ('tools', 'Tools', '', '', '/tools'),
@@ -72,11 +72,10 @@ def header(page, pill):
     return f'''<header class="hd{' slim' if slim else ''}">
 <div class="wrap">
   <div class="topbar">
-    <a href="/" class="logo" aria-label="TOMfit.app home"><img src="/img/logo.png" alt="TOMfit.app" width="480" height="160"></a>
+    <a href="/" class="logo" aria-label="TOMfit.app home"><img src="/img/logo-tomfit-app-header.svg" alt="TOMfit.app" width="1778" height="474"></a>
     <nav class="navs" aria-label="Main menu">{navh}</nav>
   </div>
   {'' if slim else hero(page, imgs, dots)}
-  <nav class="pills" aria-label="Sections">{pillh}</nav>
 </div>
 </header>
 {'<a class="tbanner" href="/test-tomfit">Test TOMfit app &amp; get 1 year free of charge.</a>' if (page == 'home' or pill in ('info', 'tools', 'shop', 'puzzles')) else ''}
@@ -104,11 +103,10 @@ FOOTER = '''<footer class="ft">
 <div class="wrap">
   <p class="slog">You do not have to become an athlete.<br>You only have to begin.</p>
   <div class="fcols">
-    <div><b>Contact</b><a href="mailto:hello@tomfit.app" style="font-size:18px;font-weight:600">hello@tomfit.app</a><span>Questions, ideas or want to be a tester? Just email us.</span></div>
-    <div><b>Good to know</b><span><b style="font-size:16px">Not medical advice.</b> TOMfit is for general fitness and personal logging only. <a href="/legal#health">Read our health notice</a>.</span><span>Your health data stays on your phone.</span></div>
-    <div><b>Legal</b><a href="/legal#privacy">Privacy policy</a><a href="/legal#health">Health notice &amp; disclaimer</a><a href="/legal#terms">Terms of sale</a><a href="/test-tomfit">Tester terms</a></div>
+    <div><b>Contact</b><a href="mailto:hello@tomfit.app" style="font-size:18px;font-weight:600">hello@tomfit.app</a></div>
+    <div><b>Legal</b><div class="flinks"><a href="/legal#privacy">Privacy policy</a><a href="/legal#terms">Terms of sale</a><a href="/legal#health">Health notice &amp; disclaimer</a><a href="/test-tomfit">Tester terms</a></div></div>
   </div>
-  <div class="fbar"><span>© 2026 TOMfit · tomfit.app</span><span>Made for people 50+ who want to start, not to compete.</span></div>
+  <div class="fbar"><span>© 2026 TOMfit · tomfit.app</span></div>
   <p class="fdisc">Disclaimer: all information on this website is general information only. It is not medical advice and is not designed to replace advice from your doctor or another qualified healthcare professional. TOMfit is not a medical device.</p>
 </div>
 </footer>
@@ -160,20 +158,27 @@ S = [
 ]
 def _tab(i, l, cls=''):
     return f'<button class="gbtn{cls}" role="tab" data-tab aria-controls="{i}" aria-selected="false">{E(l)}</button>'
-tabs = _tab('welcome', 'Welcome', ' bl') + ''.join(_tab(i, l) for (i, l, *_r) in S) + _tab('qa', 'Q & A', ' og')
+tabs = ''.join(_tab(i, l) for (i, l, *_r) in S) + _tab('qa', 'Q & A', ' og')
 
-WEL = [('Walk, Health, Meds &amp; Supps, Exercises, Settings', 'The five parts of the TOMfit app, with pictures. Use the green tabs above.', '#walk', ''),
-       ('Q &amp; A', 'Quick answers to “How” and “Where” questions about using the app.', '#qa', ' o'),
+WEL = [('Walk, Health, Meds &amp; Supps, Exercises, Settings', 'The five parts of the TOMfit app, with pictures, on The App page.', '/the-app#walk', ''),
+       ('Q &amp; A', 'Quick answers to “How” and “Where” questions about using the app.', '/the-app#qa', ' o'),
        ('Info-Bank', 'Free plain-English guides to read and download as PDF.', '/info-bank', ''),
        ('Tools', 'A free BMI calculator, a health-numbers checker and a unit converter.', '/tools', ''),
        ('Shop', 'Printable step-by-step guides with instant download.', '/shop', ''),
        ('Puzzles', 'Free memory and concentration exercises for your brain. Games and puzzles keep you sharp and engaged.', '/puzzles', ''),
        ('Test TOMfit', 'Test the app for 2 weeks and earn 1 year free.', '/test-tomfit', ' y')]
-welcome = f'''<section class="sec wide" id="welcome" role="tabpanel" data-name="Welcome">
+welcome = f'''<section class="sec wide" id="welcome" data-name="Welcome">
     <div class="col">
-      <h2>Welcome to TOM<span style="color:#d99a00">fit</span></h2>
-      <p><b>TOMfit is not just a walking app.</b> It is a complete first step to change – and to getting your health back under your control – made for people aged 50+. In one simple place you walk with purpose, keep your blood glucose, blood pressure, weight, BMI and fasting time, hold your full list of medications and supplements with reminders, and follow easy exercises to stay strong.</p>
-      <p><b>And it is flexible.</b> Use all of it or only the parts you need: switch any section off and back on, set goals that suit you, and change them as you progress. TOMfit collects no personal data – no registration, no passwords and no logging in. Your data stays on your phone.</p>
+      <h2>Welcome to TOM<span style="color:#d99a00">fit</span> app</h2>
+      <p><b>Your first complete step to getting your health back under control.</b> TOMfit is made for people aged 50+. It brings everything you need into one simple app, in five parts:</p>
+      <ol class="wparts">
+        <li><b>Brisk walking:</b> brisk walking counts as moderate-intensity exercise. TOMfit tracks your walks and shows your progress in clear charts, with simple advice along the way.</li>
+        <li><b>Health logs:</b> keep your blood glucose, blood pressure, weight and BMI, and fasting times all in one place.</li>
+        <li><b>Medications and supplements:</b> one list of everything you take, with reminders and a health report you can show your doctor.</li>
+        <li><b>Exercises:</b> simple daily exercises and kettlebell workouts to build strength and stamina.</li>
+        <li><b>Settings:</b> make the app truly yours. Switch off any part you don't need, and mix and match the rest.</li>
+      </ol>
+      <p><b>Your privacy comes first.</b> There's no registration, no login and no password. The app doesn't collect your data. Everything you enter stays on your phone, and you're always in control.</p>
       <p>This website is your guide to the app and more. Here is what you will find:</p>
       <div class="wcards">{"".join(f'<a class="wcard{c}" href="{h}"><b>{t}</b><span>{d}</span></a>' for t, d, h, c in WEL)}</div>
       <p class="small">TOMfit is not a medical device. Our website and app are not designed to give medical advice, and it is NOT our intention to do so. If you have concerns about your health, please speak to your doctor.</p>
@@ -213,7 +218,6 @@ QA = [('Getting started', [
 qa = f'''<section class="sec wide" id="qa" role="tabpanel" data-name="Q &amp; A" hidden>
     <div class="col">
       <h2>Questions &amp; answers</h2>
-      <p class="why2"><b>Why TOMfit app:</b> a simple, private health app for people over 50. Walk, keep your health numbers and follow easy exercises in one place. Large buttons, no sign-up, and your data stays on your phone.</p>
       {"".join(f'<div class="qg"><h3>{g}</h3>' + "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>' for g, items in QA)}
       <p class="qnote">If you can’t find the answer to your question, please contact our team: <a href="mailto:hello@tomfit.app">hello@tomfit.app</a></p>
     </div>
@@ -222,7 +226,7 @@ qa = f'''<section class="sec wide" id="qa" role="tabpanel" data-name="Q &amp; A"
 secs = ''
 for x, (i, l, t, intro, pts, imgs, ph, q) in enumerate(S):
     one = len(imgs) == 1
-    secs += f'''<section class="sec" id="{i}" role="tabpanel" data-name="{E(t)}" data-imgs="{"|".join("/img/" + m + ".jpg" for m in imgs)}" hidden>
+    secs += f'''<section class="sec" id="{i}" role="tabpanel" data-name="{E(t)}" data-imgs="{"|".join("/img/" + m + ".jpg" for m in imgs)}"{"" if x == 0 else " hidden"}>
     <div class="col">
       <h2>{E(t)}</h2>
       <p>{E(intro)}</p>
@@ -244,11 +248,11 @@ for x, (i, l, t, intro, pts, imgs, ph, q) in enumerate(S):
   '''
 app = f'''<main id="main" class="pg" style="padding-top:40px;gap:34px">
   <div class="gp" role="tablist" aria-label="Parts of the app">{tabs}</div>
-  {welcome}{secs}{qa}
+  {secs}{qa}
   <div class="appnav">
     <button class="btn o" data-prevtab>← Q &amp; A</button>
     <a class="btn y" href="/test-tomfit">Become a tester – earn 1 year free</a>
-    <button class="btn o" data-nexttab>Walk →</button>
+    <button class="btn o" data-nexttab>Health →</button>
   </div>
 </main>
 '''
@@ -257,15 +261,11 @@ APP_D = 'TOMfit is a simple, private Android health app for over-50s: brisk-walk
 HOMEQUOTE = '''<main class="pg home" style="padding-top:0">
 <section>
   <figure class="quote" style="margin:0 auto">
-    <div class="eyebrow">Why TOMfit exists · built from experience, not perfection</div>
-    <blockquote>“I couldn’t pretend any longer that my health was OK. I needed help – and I had to act.”</blockquote>
-    <p>At 64, after years of desk work and almost no exercise, I had a serious problem with my weight, type 2 diabetes, high blood pressure, sleep apnoea and more. My health was in dire straits, and I could not ignore it any longer. TOMfit begins where many people over 50 actually are. Taking the first step can be difficult – but it is possible.</p>
+    <div class="eyebrow">Built from experience and the need to change</div>
+    <blockquote>My back to health companion</blockquote>
+    <p>After years of desk work and almost no exercise, I had a serious problem with my weight, type 2 diabetes, high blood pressure, sleep apnoea and more. My health was in dire straits, and I could not ignore it any longer. TOMfit begins where many people over 50 actually are. Let’s make the change together.</p>
     <figcaption class="who"><span>T</span><div><b>Tom</b> <span style="font-size:15px;opacity:.85">· Founder of TOMfit</span></div></figcaption>
   </figure>
-</section>
-<section style="text-align:center;max-width:860px;margin:34px auto 10px">
-  <h2 class="h2" style="font-size:32px;margin:0 0 14px">TOMfit.app – the health app and website for over-50s</h2>
-  <p class="lead">TOMfit.app is a simple, private Android health app for people over 50: a brisk-walk tracker, blood pressure, blood sugar and weight logs, a meds and supplements list, and easy exercises. This website adds free health tools, plain-English guides and brain puzzles. Everything stays easy to read and easy to use.</p>
 </section>
 </main>
 '''
@@ -273,7 +273,12 @@ APPLD = {"@type": "MobileApplication", "@id": SITE + "/#app", "name": "TOMfit", 
          "description": APP_D, "url": SITE + "/", "image": SITE + "/img/01_walk.jpg", "publisher": {"@id": SITE + "/#org"},
          "audience": {"@type": "PeopleAudience", "suggestedMinAge": 50},
          "featureList": ["Brisk walking tracker: time, distance, steps and speed", "Blood pressure log", "Blood sugar (glucose) log", "Weight and fasting log", "Health report for your doctor", "Meds and supplements list with reminders", "10 easy exercises with large pictures", "Data stays on your phone"]}
-page('index.html', '/', HOME_T, HOME_D, 'home', 'none', app + HOMEQUOTE, HOME_LD + LD(APPLD))
+homemain = f'''<main id="main" class="pg" style="padding-top:40px;gap:34px">
+  {welcome}
+</main>
+'''
+page('index.html', '/', HOME_T, HOME_D, 'home', 'none', homemain + HOMEQUOTE, HOME_LD + LD(APPLD))
+page('the-app.html', '/the-app', APP_T, APP_D, 'app', 'none', app, LD(PAGE("/the-app", APP_T, APP_D), CRUMB(("The App", "/the-app")), APPLD))
 
 testpage = f'''<main id="main" class="pg home">
 <section id="testers" class="testers" aria-labelledby="th">
@@ -320,7 +325,7 @@ page('info-bank-archives.html', '/info-bank-archives', IBA_T, IBA_D,
      'info', 'info', src_main('info-bank-archives') + IBJS, IBCSS + LD(PAGE("/info-bank-archives", IBA_T, IBA_D, "CollectionPage"), CRUMB(("Info-Bank", "/info-bank"), ("Archives", "/info-bank-archives"))))
 
 # ------------------------------------------------------------------ PUZZLES
-FEATH = '<div class="feat">' + ''.join(f'<a class="fcard" href="/#{a}"><div class="im"><img src="/img/{i}.jpg" alt="{n} page of the TOMfit app" width="520" height="1127" loading="lazy"></div><div class="tx"><span class="gtag">{n}</span><span>{t}</span></div></a>' for n, i, t, a in FEATS) + '</div>'
+FEATH = '<div class="feat">' + ''.join(f'<a class="fcard" href="/the-app#{a}"><div class="im"><img src="/img/{i}.jpg" alt="{n} page of the TOMfit app" width="520" height="1127" loading="lazy"></div><div class="tx"><span class="gtag">{n}</span><span>{t}</span></div></a>' for n, i, t, a in FEATS) + '</div>'
 PZ_T = 'Free Puzzles for Over-50s – Memory Games, Sudoku & Brain Training | TOMfit.app'
 PZ_D = 'Free brain-training puzzles for adults 50+: play sudoku, killer sudoku, the flag memory game, picture swap and number crossword now, with word puzzles and matching games coming soon. No sign-up.'
 page('puzzles.html', '/puzzles', PZ_T, PZ_D,
@@ -431,8 +436,7 @@ CALS = [('a', 'Collection A', 'Old Town Kraków, Eiffel Tower, Big Ben, Venice a
         ('c', 'Collection C', 'Royal Castle Warsaw, Sacré-Cœur, Schönbrunn, Charles Bridge and 8 more', ETSY, ETSY)]
 PRINTS = [('etsy-puzzle-bundle', 'Christmas Puzzle Bundle', '60 puzzles · A4 + US Letter', 'Bundle', '', '£5.99', ETSY),
           ('etsy-word-search', 'Christmas Word Search', '30 puzzles · A4 + US Letter', 'Puzzles', ' b', '£3.99', ETSY),
-          ('etsy-sudoku', 'Christmas Sudoku with jokes', '30 puzzles · A4 + US Letter', 'Puzzles', ' b', '£3.99', ETSY),
-          ('etsy-walking-calendar', '2027 Walking & Health Calendar', '12 months · A4 + US Letter', 'Calendar', ' y', '£4.99', ETSY)]
+          ('etsy-sudoku', 'Christmas Sudoku with jokes', '30 puzzles · A4 + US Letter', 'Puzzles', ' b', '£3.99', ETSY)]
 EB = '<span class="ee" aria-hidden="true">↗</span>'
 shop = f'''<main id="main" class="pg">
   <div class="shophd">
@@ -441,7 +445,6 @@ shop = f'''<main id="main" class="pg">
       <h1 class="h2">Puzzles, printables and guides</h1>
       <p class="lead">Large-print Christmas puzzles, printables and step-by-step guides for adults over 50. Printables are sold safely through our Etsy shop.</p>
     </div>
-    <a class="deal etsy" href="{ETSY}" target="_blank" rel="noopener" style="display:block;text-decoration:none"><div class="t">Our Etsy shop</div><div class="p">TOMfitApp</div><div class="s">see everything in one place</div><div class="t" style="margin-top:6px;color:#0b4ba8">Visit shop {EB}</div></a>
   </div>
 
   <section class="shs" aria-labelledby="sh-pr">
@@ -463,7 +466,7 @@ shop = f'''<main id="main" class="pg">
 </main>
 '''
 SH_T = 'Large-Print Christmas Puzzles, Printables & Guides for Over-50s | TOMfit Shop'
-SH_D = 'Large-print Christmas word search and sudoku, a printable walking calendar, and step-by-step walking and kettlebell guides for adults over 50. Instant download.'
+SH_D = 'Large-print Christmas word search and sudoku, and step-by-step walking and kettlebell guides for adults over 50. Instant download.'
 def PROD(name, img, desc, price, url):
     return {"@type": "Product", "name": name, "image": SITE + "/img/" + img + ".jpg", "description": desc, "brand": {"@type": "Brand", "name": "TOMfit"}, "category": "Digital download (PDF guide)",
             "offers": {"@type": "Offer", "price": price, "priceCurrency": "GBP", "availability": "https://schema.org/InStock", "url": url, "seller": {"@id": SITE + "/#org"}, "shippingDetails": SHIPPING, "hasMerchantReturnPolicy": RETURNS}}
@@ -502,7 +505,7 @@ page('404.html', '/404', 'Page not found | TOMfit.app', 'This page does not exis
 # ------------------------------------------------------------------ robots, sitemap, headers
 open(os.path.join(OUT, '_redirects'), 'w').write('/fun-4u /puzzles 301\n/fun-4u.html /puzzles 301\n/go / 302\n/app / 301\n/app.html / 301\n/articles/fasting-part-2.pdf /info-bank 302\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-urls = ['/', '/test-tomfit', '/info-bank', '/info-bank-archives', '/tools', '/shop', '/puzzles', '/memory-match', '/picture-puzzle', '/number-crossword', '/sudoku', '/killer-sudoku', '/presidential-quiz', '/space-quiz', '/usa-states-quiz', '/elemental-quiz', '/legal'] + ['/tools/' + t[2] for t in TL] + [a['pdf'] for a in ARTS]
+urls = ['/', '/the-app', '/test-tomfit', '/info-bank', '/info-bank-archives', '/tools', '/shop', '/puzzles', '/memory-match', '/picture-puzzle', '/number-crossword', '/sudoku', '/killer-sudoku', '/presidential-quiz', '/space-quiz', '/usa-states-quiz', '/elemental-quiz', '/legal'] + ['/tools/' + t[2] for t in TL] + [a['pdf'] for a in ARTS]
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(OUT, '_headers'), 'w').write('''/*
