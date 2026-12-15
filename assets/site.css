@@ -135,6 +135,16 @@ main.pg{max-width:1200px;margin:0 auto;padding:44px 32px 64px;display:flex;flex-
 .sec .col>p{margin:0;font-size:19px;line-height:1.55}
 .sec ul{margin:0;padding:0;list-style:none}
 .sec li{font-size:18px;line-height:1.45;padding:11px 0 11px 16px;border-left:4px solid #1fae4b;border-bottom:1px dashed #b8c8e0;margin-bottom:6px}
+.imp{grid-column:1/-1;margin-top:10px}
+.imph{display:flex;align-items:center;gap:18px;margin:0 0 20px}
+.imph::before,.imph::after{content:"";flex:1;height:3px;background:#1fae4b;border-radius:2px}
+.imph h3{margin:0;font-size:30px;font-weight:800;color:#0b3a85;white-space:nowrap}
+.icols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.ilab{display:inline-block;border:2px solid #1fae4b;color:#137a33;border-radius:12px;padding:6px 18px;font-size:19px;font-weight:700;margin-bottom:12px}
+.ilab.b{border-color:#0b4ba8;color:#0b4ba8}.ilab.o{border-color:#b85f10;color:#b85f10}
+.imp li b{color:#0b3a85}.imp li.b{border-left-color:#0b4ba8}.imp li.o{border-left-color:#b85f10}
+.ibox{margin:22px 0 0;background:#fff;border:3px solid #1fae4b;border-radius:14px;padding:16px 20px;font-size:19px;line-height:1.55}
+.ibox b{color:#0b3a85}.ibox a{color:#0b4ba8;font-weight:700}
 .shot{display:flex;flex-direction:column;align-items:center;gap:12px}
 .shot .row{display:flex;align-items:center;gap:10px}
 .shot img{height:470px;width:auto;max-width:none;border-radius:18px;border:2px solid #c9dcf7;box-shadow:0 10px 26px rgba(11,75,168,.2)}
@@ -217,7 +227,7 @@ main.pg{max-width:1200px;margin:0 auto;padding:44px 32px 64px;display:flex;flex-
  .g2.prods,.g2.trust{grid-template-columns:1fr}
  .lay{grid-template-columns:1fr}
 }
-@media (max-width:760px){.fcols{grid-template-columns:1fr}.slog{font-size:30px}}
+@media (max-width:760px){.icols{grid-template-columns:1fr;gap:20px}.imph h3{font-size:24px}.fcols{grid-template-columns:1fr}.slog{font-size:30px}}
 @media (max-width:640px){
  .wrap,main.pg,.lg{padding-left:18px;padding-right:18px}
  .topbar{flex-direction:column;align-items:flex-start;gap:12px}

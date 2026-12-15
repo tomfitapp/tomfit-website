@@ -156,6 +156,48 @@ S = [
   ['Switch off any part you don’t need – walking, health logs, fasting, meds or exercises – and switch it back on any time', 'Set your own walking goals and change them as you progress', 'Units set automatically – metric or imperial', 'Choose your kettlebell weight', 'All your data stays on your phone – back it up any time'],
   ['09_settings'], 'people-settings', 'The TOMfit app is very flexible – it is designed to work for you and with you. Adjust your baseline goals, switch off any part of the app you don’t use, set your kettlebell weight, and more.'),
 ]
+# Important information under each app part (texts moved from the app in TOMfit 50)
+IMP = {
+ 'walk': ([('short term benefits', '', [
+     ('Heart and circulation', 'brisk walking raises your heart rate into the moderate aerobic zone. This strengthens the heart and improves blood flow around the body.'),
+     ('Blood sugar', 'working leg and core muscles take glucose out of the blood to use as fuel. A walk after a meal helps flatten the post-meal spike.'),
+     ('Mood and focus', 'walking releases endorphins. They ease stress and help you think more clearly, often within minutes.'),
+     ('Easy on joints', 'brisk walking burns more calories than strolling, without the hard impact that running puts on knees and hips.')]),
+   ('8 – 12 weeks benefits', ' b', [
+     ('Lower blood pressure', 'regular walking keeps blood vessels flexible. This helps lower both numbers of a reading: systolic (top) and diastolic (bottom).'),
+     ('Body composition', 'helps reduce visceral fat and waist size, while keeping your leg muscles strong.'),
+     ('Stamina', 'your muscles build more mitochondria (the cells’ energy makers), so stairs, hills and everyday tasks feel easier.'),
+     ('Bones and metabolism', 'when you walk, your legs carry your body weight, which helps keep leg bones strong. Over time it also improves insulin sensitivity (how well your body handles sugar).')])],
+  '<b>Brisk walk</b> = 100 or more steps a minute, about 4–5 km/h (2.5–3 mph). <b>The WHO:</b> 150 – 300 minutes a week or more. TOMfit starts you at the easy end.'),
+ 'health': ([('intermittent fasting', '', [
+     ('16:8 method', '16 hours of fasting and an 8-hour eating window. A simple way to support metabolic health and manage weight after 50.'),
+     ('A longer break from digestion', 'generally helps improve insulin sensitivity and reduce evening snacking.'),
+     ('Protein', 'after 50, most people need about 1.0–1.2 g of protein per kg of body weight, spread over the whole day, to protect muscle mass. A narrower eating window means planning your meals with intention.'),
+     ('A gentler start', 'if 16:8 feels uncomfortable, try a 14:10 window.')]),
+   ('fasting – caution', ' o', [
+     ('Not for everyone', 'fasting is optional in TOMfit. Some people should not fast, for example if their medicines must be taken with food, or with a history of disordered eating.'),
+     ('Speak first', 'speak with a doctor or pharmacist before you change when you eat, especially if you have diabetes or high blood pressure.'),
+     ('Listen to your body', 'stop fasting and eat if you feel shaky, sweaty, dizzy, confused or unusually tired.')])],
+  'FASTLINK'),
+ 'exercises': ([('short term benefits', '', [
+     ('Mood and energy', 'exercise releases endorphins and gets blood circulating, easing stress, brain fog and the afternoon dip.'),
+     ('Blood sugar', 'working muscles take glucose from the blood more efficiently, which helps prevent spikes after meals.'),
+     ('Sleep', 'physical effort helps set your body clock, so you fall asleep more easily and sleep more deeply.'),
+     ('Joints', 'regular movement keeps joints lubricated and flexible, countering stiffness from long periods of sitting.')]),
+   ('8 – 12 weeks benefits', ' b', [
+     ('Heart and lungs', 'regular sessions lower your resting heart rate and blood pressure, so everyday tasks take less effort.'),
+     ('Muscle and bone', 'lifting weights and resistance training protects against muscle loss after 50 (sarcopenia) and helps keep bones strong.'),
+     ('Body composition', 'more lean muscle and less visceral fat help your body burn more calories, even at rest.'),
+     ('Brain and immunity', 'regular exercise supports memory and focus, and helps improve immune resilience.')])],
+  '<b>Start easy:</b> every exercise in the app starts at 1 set. <b>3 × 10</b> is our recommendation – you can reach it in stages. Kettlebells: begin with 4–6 kg (women) or 6–10 kg (men), twice a week with a rest day in between. Finish each set feeling you could do 2–3 more – effort, never pain.'),
+}
+def _imp(i):
+    if i not in IMP: return ''
+    cols, box = IMP[i]
+    if box == 'FASTLINK':
+        box = '<b>Want to know more?</b> Read our free guide <a href="/info-bank">Intermittent fasting in the Info-Bank</a>.'
+    c = ''.join(f'<div><span class="ilab{k}">{E(l)}</span><ul>' + ''.join(f'<li class="{k.strip()}"><b>{E(t)}</b> – {E(x)}</li>' for t, x in pts) + '</ul></div>' for l, k, pts in cols)
+    return f'<div class="imp"><div class="imph"><h3>Important information</h3></div><div class="icols">{c}</div><p class="ibox">{box}</p></div>'
 def _tab(i, l, cls=''):
     return f'<button class="gbtn{cls}" role="tab" data-tab aria-controls="{i}" aria-selected="false">{E(l)}</button>'
 tabs = ''.join(_tab(i, l) for (i, l, *_r) in S) + _tab('qa', 'Q & A', ' og')
@@ -244,6 +286,7 @@ for x, (i, l, t, intro, pts, imgs, ph, q) in enumerate(S):
       <img class="photo" src="/img/{ph}.jpg" alt="" width="1200" height="900" loading="lazy">
       <p class="pq">{E(q)}</p>
     </div>
+    {_imp(i)}
   </section>
   '''
 app = f'''<main id="main" class="pg" style="padding-top:40px;gap:34px">
