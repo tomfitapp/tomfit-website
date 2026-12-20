@@ -2,12 +2,12 @@
    TO ADD AN ARTICLE: copy one line below, change it, then upload this file and the PDF.
    group  : health | exercises | supplements
    added  : the day you publish, written YYYY-MM-DD
-            -> shows in NEW for 14 days, then moves to its own subject panel,
-               then to Archives after 6 months (or sooner if a subject has more than 5).
-   legacy : true = skip the NEW panel (only for articles that existed before the redesign). Leave it out for new articles. */
+   isNew  : true = show in the NEW panel. It stays there until you delete ", isNew: true" (your decision, no time limit).
+            Without it, the article goes to its subject panel, then to Archives after 6 months (or sooner if a subject has more than 5).
+   legacy : kept for older articles; no effect now. */
 window.TOMFIT_ARTICLES = [
   { id: "sarcopenia", group: "health", title: "Sarcopenia", sub: "Stop, reverse muscle loss", full: "Sarcopenia: stop and reverse muscle loss", pdf: "/articles/sarcopenia.pdf?v=20261126", added: "2026-11-12", legacy: true },
-  { id: "intermittent-fasting", group: "health", title: "Intermittent fasting", sub: "A practical guide for 50+", full: "Intermittent fasting for 50+", pdf: "/articles/intermittent-fasting.pdf?v=20261126", added: "2026-11-12", legacy: true },
+  { id: "intermittent-fasting", group: "health", title: "Intermittent fasting", sub: "A practical guide for 50+", full: "Intermittent fasting for 50+", pdf: "/articles/intermittent-fasting.pdf?v=20261126", added: "2026-11-12", isNew: true },
   { id: "brisk-walking", group: "exercises", title: "Brisk walking", sub: "100+ steps a minute", full: "Brisk walking – 100+ steps a minute", pdf: "/articles/brisk-walking.pdf?v=20261126", added: "2026-11-12", legacy: true },
   { id: "kettlebells", group: "exercises", title: "Kettlebells", sub: "For beginners 50+", full: "Kettlebells for beginners 50+", pdf: "/articles/kettlebells.pdf?v=20261126", added: "2026-11-12", legacy: true },
   { id: "creatine", group: "supplements", title: "Creatine monohydrate", sub: "Energy for muscle and brain", full: "Creatine monohydrate for 50+", pdf: "/articles/creatine.pdf?v=20261126", added: "2026-11-12", legacy: true },

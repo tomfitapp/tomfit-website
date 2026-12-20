@@ -1,8 +1,9 @@
-/* TOMfit Info-Bank – sorts the articles into NEW / subject panels / Archives by date.
-   No tracking, no cookies. Rules: NEW for 14 days; Archives after 6 months; max 5 per subject panel. */
+/* TOMfit Info-Bank – sorts the articles into NEW / subject panels / Archives.
+   No tracking, no cookies. Rules: NEW = articles marked isNew: true (they stay there until Tomek removes the mark);
+   other articles go to Archives after 6 months; max 5 per subject panel. */
 (function () {
   'use strict';
-  var NEW_DAYS = 14, ARCHIVE_MONTHS = 6, MAX_PER_PANEL = 5;
+  var ARCHIVE_MONTHS = 6, MAX_PER_PANEL = 5;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var GROUPS = ['health', 'exercises', 'supplements'];
 
@@ -19,11 +20,10 @@
     var out = { 'new': [], health: [], exercises: [], supplements: [], archive: [] };
     var fresh = [], rest = { health: [], exercises: [], supplements: [] };
     articles.forEach(function (a) {
+      if (a.isNew) { fresh.push(a); return; }
       var added = parse(a.added);
       var limit = new Date(added.getFullYear(), added.getMonth() + ARCHIVE_MONTHS, added.getDate());
       if (today >= limit) { out.archive.push(a); return; }
-      var days = Math.round((today - added) / 864e5);
-      if (!a.legacy && days < NEW_DAYS) { fresh.push(a); return; }
       if (rest[a.group]) rest[a.group].push(a);
     });
     out['new'] = newestFirst(fresh);

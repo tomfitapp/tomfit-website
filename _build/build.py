@@ -168,7 +168,7 @@ IMP = {
      ('Body composition', 'helps reduce visceral fat and waist size, while keeping your leg muscles strong.'),
      ('Stamina', 'your muscles build more mitochondria (the cells’ energy makers), so stairs, hills and everyday tasks feel easier.'),
      ('Bones and metabolism', 'when you walk, your legs carry your body weight, which helps keep leg bones strong. Over time it also improves insulin sensitivity (how well your body handles sugar).')])],
-  '<b>Brisk walk</b> = 100 or more steps a minute, about 4–5 km/h (2.5–3 mph). <b>The WHO:</b> 150 – 300 minutes a week or more. TOMfit starts you at the easy end.'),
+  '<b>Brisk walk</b> = 100 steps a minute or more, about 2.5–3 mph (4–5 km/h). <b>The WHO recommends:</b> 150 – 300 minutes a week or more. TOMfit starts you at the easy end.'),
  'health': ([('intermittent fasting', '', [
      ('16:8 method', '16 hours of fasting and an 8-hour eating window. A simple way to support metabolic health and manage weight after 50.'),
      ('A longer break from digestion', 'generally helps improve insulin sensitivity and reduce evening snacking.'),
@@ -331,7 +331,7 @@ testpage = f'''<main id="main" class="pg home">
       <h2 id="th" class="bigh">Test TOM<span class="fit">fit</span> for 2 weeks.<br><span class="b">Earn 1 year free.</span></h2>
       <p style="font-size:20px;line-height:1.55">We need your help to test and improve our app. Use the app free of charge for 2 weeks, tell us what you think, and receive <b>a full year's subscription to TOMfit, free of charge</b>, as a thank you for your valuable contribution.</p>
       <div class="steps">{"".join(f'<div class="step"><span class="{c.strip()}">{n}</span><div><b>{t}</b><div>{d}</div></div></div>' for n, c, t, d in steps)}</div>
-      <p class="why"><b>We value your feedback.</b> Your contribution will help us improve the TOMfit app. Testing takes 2 weeks, and a full year's subscription to TOMfit, free of charge, is our thank you for your valuable contribution.</p>
+      <p class="why"><b>We value your feedback.</b> Your contribution will help us improve the TOMfit app. Testing takes 2 weeks. As our thank you, you become a <b>Founding Friend of TOMfit</b> and receive a full year's subscription to TOMfit, free of charge.</p>
       <p style="font-size:15px;color:#33496b;line-height:1.5;margin-top:10px">Your details: we keep only your first name, age and email address, and use them only for the test. To give you the test version, we add your Gmail address to TOMfit's private tester list on Google Play, which Google handles under its own privacy policy. We delete your details on request, or 30 days after the test ends. <a href="/legal#privacy">Privacy &amp; tester terms</a></p>
     </div>
     <div class="qrbox">

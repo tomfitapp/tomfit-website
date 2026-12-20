@@ -1,14 +1,15 @@
-/* TOMfit Sudoku & Killer Sudoku – plays in the browser, progress saved on this device only */
+/* TOMfit Sudoku & Killer Sudoku – plays in the browser; finished puzzles are ticked on this device */
 (function(){
 'use strict';
 var root=document.getElementById('sd'); if(!root||!window.TF_SUDOKU) return;
 var GAME=root.getAttribute('data-game'), DATA=window.TF_SUDOKU;
 var LEVELS=GAME==='killer'
- ?[{k:'killm',t:'Medium',s:'9 numbers',n:9,bh:3,bw:3,kl:1},{k:'killh',t:'Hard',s:'9 numbers',n:9,bh:3,bw:3,kl:1}]
+ ?[{k:'killm',id:'kille',t:'Easy',s:'some numbers shown',n:9,bh:3,bw:3,kl:1,rv:12},{k:'killm',id:'killm',t:'Medium',s:'a few numbers shown',n:9,bh:3,bw:3,kl:1,rv:6},{k:'killh',t:'Hard',s:'no numbers shown',n:9,bh:3,bw:3,kl:1}]
  :[{k:'easy6',t:'Easy',s:'6 numbers',n:6,bh:3,bw:2,kl:0},{k:'med9',t:'Medium',s:'9 numbers',n:9,bh:3,bw:3,kl:0},{k:'hard9',t:'Hard',s:'9 numbers',n:9,bh:3,bw:3,kl:0}];
 var $=function(id){return document.getElementById(id)};
 var L=0, idx=0, P, S, sel=-1, notes=false;
-var KEY=function(){return 'tfsd_'+LEVELS[L].k+'_'+idx};
+var LID=function(){return LEVELS[L].id||LEVELS[L].k};
+var KEY=function(){return 'tfsd_'+LID()+'_'+idx};
 function ls(get,k,v){try{if(get)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function say(t,c){var m=$('sd-msg');m.textContent=t||'';m.className='sd-msg'+(c?' '+c:'')}
 
@@ -16,7 +17,7 @@ function build(){
  $('sd-lv').innerHTML=LEVELS.map(function(l,i){return '<button type="button" data-l="'+i+'" aria-pressed="'+(i===L)+'">'+l.t+'<small>'+l.s+'</small></button>'}).join('');
  $('sd-lv').className='mm-lv'+(LEVELS.length===2?' two':'');
  var c=DATA[LEVELS[L].k].length,o='';
- for(var i=0;i<c;i++){var done=ls(true,'tfsd_'+LEVELS[L].k+'_'+i+'_done')==='1';o+='<option value="'+i+'">Puzzle '+(i+1)+' of '+c+(done?' ✓':'')+'</option>'}
+ for(var i=0;i<c;i++){var done=ls(true,'tfsd_'+LID()+'_'+i+'_done')==='1';o+='<option value="'+i+'">Puzzle '+(i+1)+' of '+c+(done?' ✓':'')+'</option>'}
  $('sd-sel').innerHTML=o;$('sd-sel').value=idx;
  var n=LEVELS[L].n;$('sd-pad').className='sd-pad'+(n===6?' p6':'');
  var p='';for(var d=1;d<=n;d++)p+='<button type="button" data-d="'+d+'" aria-label="Number '+d+'">'+d+'</button>';
@@ -28,9 +29,12 @@ function load(){
  for(var i=0;i<T;i++){S.v.push(0);S.nt.push(0);S.giv.push(false)}
  if(!m.kl){for(var j=0;j<T;j++){var d=+P.p.charAt(j);if(d){S.v[j]=d;S.giv[j]=true}}}
  else{P.cg=[];P.c.forEach(function(c,k){c[0].forEach(function(i){P.cg[i]=k})});
-  P.first=P.c.map(function(c){return Math.min.apply(null,c[0])})}
- var raw=ls(true,KEY());
- if(raw){try{var s=JSON.parse(raw);if(s.v&&s.v.length===T){S.v=s.v;S.nt=s.nt||S.nt;S.done=!!s.done}}catch(e){}}
+  P.first=P.c.map(function(c){return Math.min.apply(null,c[0])});
+  if(m.rv){ /* Easy / Medium: show some numbers, the same ones every time for this puzzle */
+   var seed=(idx+1)*9301+m.rv*49297, order=[];for(var q=0;q<T;q++)order.push(q);
+   for(var q2=T-1;q2>0;q2--){seed=(seed*1103515245+12345)%2147483648;var r2=seed%(q2+1),t2=order[q2];order[q2]=order[r2];order[r2]=t2}
+   order.slice(0,m.rv).forEach(function(q3){S.v[q3]=+P.s.charAt(q3);S.giv[q3]=true})}}
+ /* v2026-12-20: an unfinished puzzle always starts again from the beginning when opened */
  sel=-1;say('');
 }
 function save(){ls(false,KEY(),JSON.stringify({v:S.v,nt:S.nt,done:S.done}))}
@@ -88,7 +92,7 @@ function press(d){
 }
 function focusSel(){if(sel>=0){var e=$('sd-board').querySelector('[data-i="'+sel+'"]');if(e&&document.activeElement&&document.activeElement.className&&String(document.activeElement.className).indexOf('sd-c')<0){/* keep focus on pad */}}}
 function go(n){var c=DATA[LEVELS[L].k].length;idx=((n%c)+c)%c;start()}
-function nextOpen(){var c=DATA[LEVELS[L].k].length;for(var s=1;s<=c;s++){var j=(idx+s)%c;if(ls(true,'tfsd_'+LEVELS[L].k+'_'+j+'_done')!=='1'){go(j);return}}go(idx+1)}
+function nextOpen(){var c=DATA[LEVELS[L].k].length;for(var s=1;s<=c;s++){var j=(idx+s)%c;if(ls(true,'tfsd_'+LID()+'_'+j+'_done')!=='1'){go(j);return}}go(idx+1)}
 
 $('sd-lv').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;L=+b.getAttribute('data-l');idx=0;start()});
 $('sd-board').addEventListener('click',function(e){var b=e.target.closest('.sd-c');if(!b)return;sel=+b.getAttribute('data-i');render()});

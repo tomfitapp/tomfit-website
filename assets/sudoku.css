@@ -56,7 +56,7 @@
 @media (prefers-reduced-motion:no-preference){.sd-c{transition:background .12s}}
 /* Killer: player numbers bold blue, given numbers dark blue */
 #sd[data-game="killer"] .sd-c{color:#1f6fe0;font-weight:800}
-#sd[data-game="killer"] .sd-c.g{color:#0b3a85}
+#sd[data-game="killer"] .sd-c.g{background:#e6f5ec;color:#1f9e55}
 #sd[data-game="killer"] .sd-c.sel{color:#10294f}
 #sd[data-game="killer"] .sd-c.bad{color:#9a1f1f}
 /* 27 Nov 2026: wrong numbers show at once in red; the square keeps its colour */
