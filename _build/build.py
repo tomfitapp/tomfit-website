@@ -141,7 +141,7 @@ HOME_LD = LD(ORG, {"@type": "WebSite", "@id": SITE + "/#site", "name": "TOMfit.a
 # ------------------------------------------------------------------ APP
 S = [
  ('walk', 'walk', 'Walk', 'TOMfit promotes brisk walking – a moderate-intensity form of walking: 100 steps a minute or more, around 4–5 km/h (2.5–3 mph). Tap start walking and TOMfit does the rest.',
-  ['Start your walk with one tap – pause or stop any time', 'Walking time, brisk minutes, distance, steps and speed', 'Simple daily goals: 30 min, 2 km, 3,000 steps – change them in Settings', 'Walking for 50+: the benefits of 30 minutes a day and 150–300 minutes a week', 'Progress for today, this week and the last 12 weeks'],
+  ['Start your walk with one tap – pause or stop any time', 'Walking time, brisk minutes, distance, steps and speed', 'Simple daily goals: 30 min, 2 km, 3,000 steps – change them in Settings', 'Warm-up and walk: simple sitting and standing warm-ups before your walk', 'Progress for today, this week and the last 12 weeks'],
   ['01_walk', '11_walk_50plus', '02_walk_progress_charts'], 'people-walk', 'Brisk walking is a moderate-intensity form of walking. The WHO recommends 150–300 minutes a week. Keep an eye on your pace: 100 or more steps a minute, around 4–5 km/h (2.5–3 mph). TOMfit starts you at the easier end.'),
  ('health', 'health', 'Health', 'Keep your important numbers in one place and see at a glance whether you are going in the right direction.',
   ['Record your blood glucose', 'Record your blood pressure and pulse', 'Record your weight – BMI is worked out for you', 'Log your fasting time between last and first meal – with a plain-English guide to intermittent fasting', 'A health report to show your doctor', 'Each panel opens with one tap – only what you need, nothing more'],
@@ -175,7 +175,7 @@ IMP = {
      ('Protein', 'after 50, most people need about 1.0–1.2 g of protein per kg of body weight, spread over the whole day, to protect muscle mass. A narrower eating window means planning your meals with intention.'),
      ('A gentler start', 'if 16:8 feels uncomfortable, try a 14:10 window.')]),
    ('fasting – caution', ' o', [
-     ('Not for everyone', 'fasting is optional in TOMfit. Some people should not fast, for example if their medicines must be taken with food, or with a history of disordered eating.'),
+     ('Not for everyone', 'fasting is optional in TOMfit. Some people should not fast, for example if their medicines must be taken with food, or if they have a history of an eating disorder.'),
      ('Speak first', 'speak with a doctor or pharmacist before you change when you eat, especially if you have diabetes or high blood pressure.'),
      ('Listen to your body', 'stop fasting and eat if you feel shaky, sweaty, dizzy, confused or unusually tired.')])],
   'FASTLINK'),
