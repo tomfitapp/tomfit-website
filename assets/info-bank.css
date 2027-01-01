@@ -13,7 +13,6 @@
 .ibe a{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:#0b4ba8;border:2px solid #0b4ba8;border-radius:10px;padding:6px 12px;text-decoration:none}
 .ibe a:hover{background:#eaf2fd;color:#0b4ba8}
 .ibempty{margin:10px 8px 8px;font-size:15px;color:#33496b}
-.ibshop{display:flex;justify-content:center;padding-top:6px}
 @media (max-width:1000px){.ibg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .ibg{grid-template-columns:1fr}
