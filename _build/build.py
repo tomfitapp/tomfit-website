@@ -78,7 +78,7 @@ def header(page, pill):
   {'' if slim else hero(page, imgs, dots)}
 </div>
 </header>
-{'<a class="tbanner" href="/test-tomfit">Help improve the app &amp; receive 1-year subscription free of charge</a>' if (page == 'home' or pill in ('info', 'tools', 'shop', 'puzzles')) else ''}
+{'<a class="tbanner" href="/test-tomfit">Help improve the app &amp; receive 1 year subscription free of charge</a>' if (page == 'home' or pill in ('info', 'tools', 'shop', 'puzzles')) else ''}
 '''
 
 def hero(page, imgs, dots):
