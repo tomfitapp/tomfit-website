@@ -39,6 +39,27 @@
     show();
   }
 
+  /* ---- Home: the film starts only when the visitor taps the cover ---- */
+  var film = document.querySelector('a[data-film]');
+  if (film) film.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var phone = window.matchMedia('(max-width:640px)').matches, src = phone ? film.dataset.phone : film.getAttribute('href');
+    var box = document.createElement('div'), v = document.createElement('video'), tried = false;
+    box.className = 'film' + (phone ? ' tall' : '');
+    v.controls = true; v.playsInline = true; v.setAttribute('aria-label', 'The TOMfit film');
+    /* some browsers refuse to stream the file: then load it whole and play that */
+    v.addEventListener('error', function () {
+      if (tried) return; tried = true;
+      fetch(src).then(function (r) { return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); var q = v.play(); if (q) q.catch(function () {}); });
+    });
+    v.src = src;
+    box.appendChild(v);
+    film.parentNode.replaceChild(box, film);
+    var p = v.play(); if (p) p.catch(function () {});
+    v.focus();
+  });
+
   /* ---- The App page: tabs + picture switcher ---- */
   var tabs = document.querySelectorAll('[data-tab]');
   if (tabs.length) {

@@ -143,7 +143,7 @@ S = [
  ('walk', 'walk', 'Walk', 'TOMfit promotes brisk walking – a moderate-intensity form of walking: 100 steps a minute or more, around 4–5 km/h (2.5–3 mph). Tap start walking and TOMfit does the rest.',
   ['Start your walk with one tap – pause or stop any time', 'Walking time, brisk minutes, distance, steps and speed', 'Simple daily goals: 30 min, 2 km, 3,000 steps – change them in Settings', 'Warm-up and walk: simple sitting and standing warm-ups before your walk', 'Progress for today, this week and the last 12 weeks'],
   ['01_walk', '11_walk_50plus', '02_walk_progress_charts'], 'people-walk', 'Brisk walking is a moderate-intensity form of walking. The WHO recommends 150–300 minutes a week. Keep an eye on your pace: 100 or more steps a minute, around 4–5 km/h (2.5–3 mph). TOMfit starts you at the easier end.'),
- ('health', 'health', 'Health', 'Keep your important numbers in one place and see at a glance whether you are going in the right direction.',
+ ('health', 'health logs', 'Health', 'Keep your important numbers in one place and see at a glance whether you are going in the right direction.',
   ['Record your blood glucose', 'Record your blood pressure and pulse', 'Record your weight – BMI is worked out for you', 'Log your fasting time between last and first meal – with a plain-English guide to intermittent fasting', 'A health report to show your doctor', 'Each panel opens with one tap – only what you need, nothing more'],
   ['03_health', '10_fasting', '04_health_report'], 'people-health', 'I check my blood glucose and blood pressure at least once a day, I keep an eye on my weight and BMI, and I like to check the time between my last and first meal – all to be sure I am going in the right direction.'),
  ('meds', 'meds & supps', 'Medication & supplements', 'Your full list in one place, with the times you take them and a simple tick when it’s done.',
@@ -202,17 +202,16 @@ def _tab(i, l, cls=''):
     return f'<button class="gbtn{cls}" role="tab" data-tab aria-controls="{i}" aria-selected="false">{E(l)}</button>'
 tabs = ''.join(_tab(i, l) for (i, l, *_r) in S) + _tab('qa', 'Q & A', ' og')
 
-WEL = [('Walk, Health, Meds &amp; Supps, Exercises, Settings', 'The five parts of the TOMfit app, with pictures, on The App page.', '/the-app#walk', ''),
-       ('Q &amp; A', 'Quick answers to “How” and “Where” questions about using the app.', '/the-app#qa', ' o'),
-       ('Info-Bank', 'Free plain-English guides to read and download as PDF.', '/info-bank', ''),
-       ('Tools', 'A free BMI calculator, a health-numbers checker and a unit converter.', '/tools', ''),
-       ('Shop', 'Printable step-by-step guides with instant download.', '/shop', ''),
-       ('Puzzles', 'Free memory and concentration exercises for your brain. Games and puzzles keep you sharp and engaged.', '/puzzles', ''),
-       ('Test TOMfit', 'Test the app for 2 weeks and earn 1 year free.', '/test-tomfit', ' y')]
-welcome = f'''<section class="sec wide" id="welcome" data-name="Welcome">
+# The TOMfit film: cover first, the player is added by site.js when the visitor taps it (wide on computers, portrait on phones)
+FILM = f'''<a class="film" data-film href="/video/tomfit-film-wide.mp4?v={V("video/tomfit-film-wide.mp4")}" data-phone="/video/tomfit-film-phone.mp4?v={V("video/tomfit-film-phone.mp4")}" aria-label="Watch the TOMfit film, 90 seconds, with sound">
+    <span class="fpic"></span>
+    <span class="ftx"><img src="/img/film-logo.png" alt="TOMfit" width="785" height="258"><span class="fgo"><span class="fplay"></span><span><b>Watch the film</b><small>90 seconds</small></span></span></span>
+  </a>
+  '''
+welcome = f'''{FILM}<section class="sec wide" id="welcome" data-name="Welcome">
     <div class="col">
       <h2>Welcome to TOM<span style="color:#d99a00">fit</span> app</h2>
-      <p><b>Your first complete step to getting your health back under control.</b> TOMfit is made for people aged 50+. It brings everything you need into one simple app, in five parts:</p>
+      <p><b>Your first step to getting your health back under control.</b> TOMfit is made for people aged 50+. It brings everything you need into one simple app, in five parts:</p>
       <ol class="wparts">
         <li><b>Brisk walking:</b> brisk walking counts as moderate-intensity exercise. TOMfit tracks your walks and shows your progress in clear charts, with simple advice along the way.</li>
         <li><b>Health logs:</b> keep your blood glucose, blood pressure, weight and BMI, and fasting times all in one place.</li>
@@ -221,8 +220,6 @@ welcome = f'''<section class="sec wide" id="welcome" data-name="Welcome">
         <li><b>Settings:</b> make the app truly yours. Switch off any part you don't need, and mix and match the rest.</li>
       </ol>
       <p><b>Your privacy comes first.</b> There's no registration, no login and no password. The app doesn't collect your data. Everything you enter stays on your phone, and you're always in control.</p>
-      <p>This website is your guide to the app and more. Here is what you will find:</p>
-      <div class="wcards">{"".join(f'<a class="wcard{c}" href="{h}"><b>{t}</b><span>{d}</span></a>' for t, d, h, c in WEL)}</div>
       <p class="small">TOMfit is not a medical device. Our website and app are not designed to give medical advice, and it is NOT our intention to do so. If you have concerns about your health, please speak to your doctor.</p>
     </div>
   </section>
@@ -260,7 +257,7 @@ QA = [('Getting started', [
 qa = f'''<section class="sec wide" id="qa" role="tabpanel" data-name="Q &amp; A" hidden>
     <div class="col">
       <h2>Questions &amp; answers</h2>
-      {"".join(f'<div class="qg"><h3>{g}</h3>' + "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>' for g, items in QA)}
+      {"".join(f'<div class="qg {c}"><h3>{g}</h3>' + "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div>' for (g, items), c in zip(QA, ['q1', 'q2', 'q3', 'q4', 'q5']))}
       <p class="qnote">If you can’t find the answer to your question, please contact our team: <a href="mailto:hello@tomfit.app">hello@tomfit.app</a></p>
     </div>
   </section>
@@ -268,7 +265,7 @@ qa = f'''<section class="sec wide" id="qa" role="tabpanel" data-name="Q &amp; A"
 secs = ''
 for x, (i, l, t, intro, pts, imgs, ph, q) in enumerate(S):
     one = len(imgs) == 1
-    secs += f'''<section class="sec" id="{i}" role="tabpanel" data-name="{E(t)}" data-imgs="{"|".join("/img/" + m + ".jpg" for m in imgs)}"{"" if x == 0 else " hidden"}>
+    secs += f'''<section class="sec" id="{i}" role="tabpanel" data-name="{E('Health logs' if i == 'health' else t)}" data-imgs="{"|".join("/img/" + m + ".jpg" for m in imgs)}"{"" if x == 0 else " hidden"}>
     <div class="col">
       <h2>{E(t)}</h2>
       <p>{E(intro)}</p>
@@ -294,8 +291,7 @@ app = f'''<main id="main" class="pg" style="padding-top:40px;gap:34px">
   {secs}{qa}
   <div class="appnav">
     <button class="btn o" data-prevtab>← Q &amp; A</button>
-    <a class="btn y" href="/test-tomfit">Become a tester – earn 1 year free</a>
-    <button class="btn o" data-nexttab>Health →</button>
+    <button class="btn o" data-nexttab>Health logs →</button>
   </div>
 </main>
 '''
@@ -564,6 +560,9 @@ open(os.path.join(OUT, '_headers'), 'w').write('''/*
   Cache-Control: public, max-age=3600
 
 /articles/*
+  Cache-Control: public, max-age=86400
+
+/video/*
   Cache-Control: public, max-age=86400
 ''')
 print('built')
