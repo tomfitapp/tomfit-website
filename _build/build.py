@@ -106,7 +106,7 @@ FOOTER = '''<footer class="ft">
     <div><b>Contact</b><a href="mailto:hello@tomfit.app" style="font-size:18px;font-weight:600">hello@tomfit.app</a></div>
     <div><b>Legal</b><div class="flinks"><a href="/legal#privacy">Privacy policy</a><a href="/legal#terms">Terms of sale</a><a href="/legal#health">Health notice &amp; disclaimer</a><a href="/test-tomfit">Tester terms</a></div></div>
   </div>
-  <div class="fbar"><span>© 2026 TOMfit · tomfit.app</span></div>
+  <div class="fbar"><span>© 2027 TOMfit · tomfit.app</span></div>
   <p class="fdisc">Disclaimer: all information on this website is general information only. It is not medical advice and is not designed to replace advice from your doctor or another qualified healthcare professional. TOMfit is not a medical device.</p>
 </div>
 </footer>
@@ -143,7 +143,7 @@ S = [
  ('walk', 'walk', 'Walk', 'TOMfit promotes brisk walking – a moderate-intensity form of walking: 100 steps a minute or more, around 4–5 km/h (2.5–3 mph). Tap start walking and TOMfit does the rest.',
   ['Start your walk with one tap – pause or stop any time', 'Walking time, brisk minutes, distance, steps and speed', 'Simple daily goals: 30 min, 2 km, 3,000 steps – change them in Settings', 'Warm-up and walk: simple sitting and standing warm-ups before your walk', 'Progress for today, this week and the last 12 weeks'],
   ['01_walk', '11_walk_50plus', '02_walk_progress_charts'], 'people-walk', 'Brisk walking is a moderate-intensity form of walking. The WHO recommends 150–300 minutes a week. Keep an eye on your pace: 100 or more steps a minute, around 4–5 km/h (2.5–3 mph). TOMfit starts you at the easier end.'),
- ('health', 'health logs', 'Health', 'Keep your important numbers in one place and see at a glance whether you are going in the right direction.',
+ ('health', 'health logs', 'Health logs', 'Keep your important numbers in one place and see at a glance whether you are going in the right direction.',
   ['Record your blood glucose', 'Record your blood pressure and pulse', 'Record your weight – BMI is worked out for you', 'Log your fasting time between last and first meal – with a plain-English guide to intermittent fasting', 'A health report to show your doctor', 'Each panel opens with one tap – only what you need, nothing more'],
   ['03_health', '10_fasting', '04_health_report'], 'people-health', 'I check my blood glucose and blood pressure at least once a day, I keep an eye on my weight and BMI, and I like to check the time between my last and first meal – all to be sure I am going in the right direction.'),
  ('meds', 'meds & supps', 'Medication & supplements', 'Your full list in one place, with the times you take them and a simple tick when it’s done.',
@@ -236,7 +236,7 @@ QA = [('Getting started', [
         ('Can I walk with the screen off?', 'Yes. TOMfit keeps counting your steps.'),
         ('How do I make distance and speed more exact?', 'Settings &gt; page 2 – your goals &gt; your step length.'),
         ('Where do I see my walking progress?', 'Walk page &gt; progress: today, this week and the last 12 weeks.')]),
-      ('Health', [
+      ('Health logs', [
         ('How do I record my blood pressure?', 'Health page &gt; blood pressure &gt; add new entry.'),
         ('Where do I see my earlier results?', 'Health page &gt; recent logs.'),
         ('Can I record blood sugar in mg/dL?', 'Yes. Settings &gt; page 1 – your app &gt; blood glucose unit.'),
@@ -265,7 +265,7 @@ qa = f'''<section class="sec wide" id="qa" role="tabpanel" data-name="Q &amp; A"
 secs = ''
 for x, (i, l, t, intro, pts, imgs, ph, q) in enumerate(S):
     one = len(imgs) == 1
-    secs += f'''<section class="sec" id="{i}" role="tabpanel" data-name="{E('Health logs' if i == 'health' else t)}" data-imgs="{"|".join("/img/" + m + ".jpg" for m in imgs)}"{"" if x == 0 else " hidden"}>
+    secs += f'''<section class="sec" id="{i}" role="tabpanel" data-name="{E(t)}" data-imgs="{"|".join("/img/" + m + ".jpg" for m in imgs)}"{"" if x == 0 else " hidden"}>
     <div class="col">
       <h2>{E(t)}</h2>
       <p>{E(intro)}</p>
