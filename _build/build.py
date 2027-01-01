@@ -477,7 +477,7 @@ shop = f'''<main id="main" class="pg">
     <div>
       <div class="eyebrow">TOMfit shop</div>
       <h1 class="h2">Puzzles, printables and guides</h1>
-      <p class="lead">Large-print Christmas puzzles, printables and step-by-step guides for adults over 50. Printables are sold safely through our Etsy shop.</p>
+      <p class="lead">Large-print puzzles, printables and step-by-step guides for adults 50+. Printables are sold safely through our Etsy shop.</p>
     </div>
   </div>
 
@@ -499,8 +499,8 @@ shop = f'''<main id="main" class="pg">
   <p class="small" style="margin:-10px 0 0;font-size:15px">Digital downloads cannot be returned once delivered. <a href="/legal#terms">Terms of sale</a></p>
 </main>
 '''
-SH_T = 'Large-Print Christmas Puzzles, Printables & Guides for Over-50s | TOMfit Shop'
-SH_D = 'Large-print Christmas word search and sudoku, and step-by-step walking and kettlebell guides for adults over 50. Instant download.'
+SH_T = 'Large-Print Puzzles, Printables & Guides for Over-50s | TOMfit Shop'
+SH_D = 'Large-print word search and sudoku, and step-by-step walking and kettlebell guides for adults over 50. Instant download.'
 def PROD(name, img, desc, price, url):
     return {"@type": "Product", "name": name, "image": SITE + "/img/" + img + ".jpg", "description": desc, "brand": {"@type": "Brand", "name": "TOMfit"}, "category": "Digital download (PDF guide)",
             "offers": {"@type": "Offer", "price": price, "priceCurrency": "GBP", "availability": "https://schema.org/InStock", "url": url, "seller": {"@id": SITE + "/#org"}, "shippingDetails": SHIPPING, "hasMerchantReturnPolicy": RETURNS}}
