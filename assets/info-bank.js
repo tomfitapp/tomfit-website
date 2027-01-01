@@ -1,9 +1,8 @@
-/* TOMfit Info-Bank – sorts the articles into NEW / subject panels / Archives.
-   No tracking, no cookies. Rules: NEW = articles marked isNew: true (they stay there until Tomek removes the mark);
-   other articles go to Archives after 6 months; max 5 per subject panel. */
+/* TOMfit Info-Bank – one page: sorts the articles into NEW / subject panels.
+   No tracking, no cookies. NEW = articles marked isNew: true (until Tomek removes the mark);
+   every other article stays in its subject panel, newest first. */
 (function () {
   'use strict';
-  var ARCHIVE_MONTHS = 6, MAX_PER_PANEL = 5;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var GROUPS = ['health', 'exercises', 'supplements'];
 
@@ -15,22 +14,10 @@
       .map(function (o) { return o.a; });
   }
 
-  function sortArticles(articles, now) {
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var out = { 'new': [], health: [], exercises: [], supplements: [], archive: [] };
-    var fresh = [], rest = { health: [], exercises: [], supplements: [] };
-    articles.forEach(function (a) {
-      if (a.isNew) { fresh.push(a); return; }
-      var added = parse(a.added);
-      var limit = new Date(added.getFullYear(), added.getMonth() + ARCHIVE_MONTHS, added.getDate());
-      if (today >= limit) { out.archive.push(a); return; }
-      if (rest[a.group]) rest[a.group].push(a);
-    });
-    out['new'] = newestFirst(fresh);
+  function sortArticles(articles) {
+    var out = { 'new': newestFirst(articles.filter(function (a) { return a.isNew; })) };
     GROUPS.forEach(function (g) {
-      var list = newestFirst(rest[g]);
-      out[g] = list.slice(0, MAX_PER_PANEL);
-      out.archive = out.archive.concat(list.slice(MAX_PER_PANEL));
+      out[g] = newestFirst(articles.filter(function (a) { return !a.isNew && a.group === g; }));
     });
     return out;
   }
@@ -68,44 +55,10 @@
     });
   }
 
-  function renderArchive(box, sorted) {
-    box.textContent = '';
-    var list = sorted.archive.slice().sort(function (x, y) {
-      return x.full.toLowerCase().localeCompare(y.full.toLowerCase());
-    });
-    if (!list.length) {
-      box.appendChild(el('p', 'ibempty', 'Nothing here yet. Articles move to the Archives after 6 months, or when a subject has more than 5 articles.'));
-      return;
-    }
-    list.forEach(function (a) {
-      var r = el('div', 'ibr');
-      r.appendChild(el('b', '', a.full));
-      r.appendChild(el('span', 'd', label(a.added)));
-      r.appendChild(pdfLink(a));
-      box.appendChild(r);
-    });
-  }
-
   window.TOMFIT_IB = { sort: sortArticles };
 
   var data = window.TOMFIT_ARTICLES;
   if (!data) return;
-  var sorted = sortArticles(data, new Date());
   var panels = document.querySelector('[data-ib-panels]');
-  if (panels) {
-    renderPanels(panels, sorted);
-    var pills = document.querySelectorAll('.ibpb[data-g]');
-    Array.prototype.forEach.call(pills, function (b) {
-      b.addEventListener('click', function () {
-        var t = panels.querySelector('[data-g="' + b.dataset.g + '"]');
-        if (!t) return;
-        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-        t.classList.add('flash');
-        setTimeout(function () { t.classList.remove('flash'); }, 1400);
-      });
-    });
-  }
-  var arch = document.querySelector('[data-ib-archive]');
-  if (arch) renderArchive(arch, sorted);
+  if (panels) renderPanels(panels, sortArticles(data));
 })();

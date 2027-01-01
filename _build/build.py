@@ -325,7 +325,7 @@ testpage = f'''<main id="main" class="pg home">
     <div>
       <span class="tag">Help us improve TOMfit app</span>
       <h2 id="th" class="bigh">Test TOM<span class="fit">fit</span> app<br><span class="b">for 2 weeks</span></h2>
-      <p style="font-size:20px;line-height:1.55">We need your help to test and improve our app. Use the app free of charge for 2 weeks, tell us what you think, and receive <b class="hl">a full year's subscription free of charge</b>, as a thank you for your valuable contribution.</p>
+      <p style="font-size:20px;line-height:1.55"><b>We value your feedback.</b> Register to test the app. Testing takes 2 weeks. Use our app as often as you want, no charge, no obligations. As our thank you for your contribution, you become a <b>Founding Friend of TOMfit</b> and receive <b class="hl">a full year's subscription free of charge</b>.</p>
       <div class="steps">{"".join(f'<div class="step"><span class="{c.strip()}">{n}</span><div><b>{t}</b><div>{d}</div></div></div>' for n, c, t, d in steps)}</div>
       <p style="font-size:15px;color:#33496b;line-height:1.5;margin-top:10px">Your details: we keep only your first name, age and email address, and use them only for the test. To give you the test version, we add your Gmail address to TOMfit's private tester list on Google Play, which Google handles under its own privacy policy. We delete your details on request, or 30 days after the test ends. <a href="/legal#privacy">Privacy &amp; tester terms</a></p>
     </div>
@@ -334,7 +334,6 @@ testpage = f'''<main id="main" class="pg home">
       <div style="font-size:17px;line-height:1.45">Scan with your phone camera,<br>or tap the button:</div>
       <a class="btn y" href="{MAILTO}">Register as a tester</a>
       <div style="font-size:15px;color:#33496b;line-height:1.45">You need an Android phone and a Google (Gmail) account.<br>Places are limited.</div>
-      <p class="why"><b>We value your feedback.</b> Your contribution will help us improve the TOMfit app. Testing takes 2 weeks. As our thank you, you become a <b>Founding Friend of TOMfit</b> and receive a full year's subscription free of charge.</p>
     </div>
   </div>
 </section>
@@ -358,10 +357,6 @@ IB_T = 'Free Health Guides for Over-50s – Vitamin B12, D3, Creatine & More | T
 IB_D = 'Free plain-English health guides for adults 50+: sarcopenia (muscle loss), intermittent fasting, brisk walking, kettlebells, creatine, magnesium glycinate, vitamin B12 and vitamin D3 & K2. Free PDF downloads.'
 page('info-bank.html', '/info-bank', IB_T, IB_D,
      'info', 'info', src_main('info-bank') + ARTNOS + IBJS, IBCSS + LD(PAGE("/info-bank", IB_T, IB_D, "CollectionPage", mainEntity=ARTLIST("TOMfit Info-Bank health guides")), CRUMB(("Info-Bank", "/info-bank"))))
-IBA_T = 'Health Guides Archive for Over-50s, A to Z | TOMfit Info-Bank'
-IBA_D = 'All older TOMfit Info-Bank health guides for adults 50+, listed A to Z – supplements, exercise and healthy ageing. Free PDF downloads.'
-page('info-bank-archives.html', '/info-bank-archives', IBA_T, IBA_D,
-     'info', 'info', src_main('info-bank-archives') + IBJS, IBCSS + LD(PAGE("/info-bank-archives", IBA_T, IBA_D, "CollectionPage"), CRUMB(("Info-Bank", "/info-bank"), ("Archives", "/info-bank-archives"))))
 
 # ------------------------------------------------------------------ PUZZLES
 FEATH = '<div class="feat">' + ''.join(f'<a class="fcard" href="/the-app#{a}"><div class="im"><img src="/img/{i}.jpg" alt="{n} page of the TOMfit app" width="520" height="1127" loading="lazy"></div><div class="tx"><span class="gtag">{n}</span><span>{t}</span></div></a>' for n, i, t, a in FEATS) + '</div>'
@@ -542,9 +537,9 @@ page('404.html', '/404', 'Page not found | TOMfit.app', 'This page does not exis
      '<meta name="robots" content="noindex">\n')
 
 # ------------------------------------------------------------------ robots, sitemap, headers
-open(os.path.join(OUT, '_redirects'), 'w').write('/fun-4u /puzzles 301\n/fun-4u.html /puzzles 301\n/go / 302\n/app / 301\n/app.html / 301\n/articles/fasting-part-2.pdf /info-bank 302\n')
+open(os.path.join(OUT, '_redirects'), 'w').write('/fun-4u /puzzles 301\n/fun-4u.html /puzzles 301\n/go / 302\n/app / 301\n/app.html / 301\n/articles/fasting-part-2.pdf /info-bank 302\n/info-bank-archives /info-bank 301\n/info-bank-archives.html /info-bank 301\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-urls = ['/', '/the-app', '/test-tomfit', '/info-bank', '/info-bank-archives', '/tools', '/shop', '/puzzles', '/memory-match', '/picture-puzzle', '/number-crossword', '/sudoku', '/killer-sudoku', '/presidential-quiz', '/space-quiz', '/usa-states-quiz', '/elemental-quiz', '/legal'] + ['/tools/' + t[2] for t in TL] + [a['pdf'] for a in ARTS]
+urls = ['/', '/the-app', '/test-tomfit', '/info-bank', '/tools', '/shop', '/puzzles', '/memory-match', '/picture-puzzle', '/number-crossword', '/sudoku', '/killer-sudoku', '/presidential-quiz', '/space-quiz', '/usa-states-quiz', '/elemental-quiz', '/legal'] + ['/tools/' + t[2] for t in TL] + [a['pdf'] for a in ARTS]
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(OUT, '_headers'), 'w').write('''/*

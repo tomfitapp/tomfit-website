@@ -3,7 +3,7 @@
    group  : health | exercises | supplements
    added  : the day you publish, written YYYY-MM-DD
    isNew  : true = show in the NEW panel. It stays there until you delete ", isNew: true" (your decision, no time limit).
-            Without it, the article goes to its subject panel, then to Archives after 6 months (or sooner if a subject has more than 5).
+            Without it, the article stays in its subject panel, newest first.
    legacy : kept for older articles; no effect now. */
 window.TOMFIT_ARTICLES = [
   { id: "sarcopenia", group: "health", title: "Sarcopenia", sub: "Stop, reverse muscle loss", full: "Sarcopenia: stop and reverse muscle loss", pdf: "/articles/sarcopenia.pdf?v=20261126", added: "2026-11-12", legacy: true },
