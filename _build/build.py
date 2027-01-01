@@ -323,11 +323,10 @@ testpage = f'''<main id="main" class="pg home">
 <section id="testers" class="testers" aria-labelledby="th">
   <div class="tcols">
     <div>
-      <span class="tag">We are looking for testers</span>
-      <h2 id="th" class="bigh">Test TOM<span class="fit">fit</span> for 2 weeks.<br><span class="b">Earn 1 year free.</span></h2>
-      <p style="font-size:20px;line-height:1.55">We need your help to test and improve our app. Use the app free of charge for 2 weeks, tell us what you think, and receive <b>a full year's subscription to TOMfit, free of charge</b>, as a thank you for your valuable contribution.</p>
+      <span class="tag">Help us improve TOMfit app</span>
+      <h2 id="th" class="bigh">Test TOM<span class="fit">fit</span> app<br><span class="b">for 2 weeks</span></h2>
+      <p style="font-size:20px;line-height:1.55">We need your help to test and improve our app. Use the app free of charge for 2 weeks, tell us what you think, and receive <b class="hl">a full year's subscription free of charge</b>, as a thank you for your valuable contribution.</p>
       <div class="steps">{"".join(f'<div class="step"><span class="{c.strip()}">{n}</span><div><b>{t}</b><div>{d}</div></div></div>' for n, c, t, d in steps)}</div>
-      <p class="why"><b>We value your feedback.</b> Your contribution will help us improve the TOMfit app. Testing takes 2 weeks. As our thank you, you become a <b>Founding Friend of TOMfit</b> and receive a full year's subscription to TOMfit, free of charge.</p>
       <p style="font-size:15px;color:#33496b;line-height:1.5;margin-top:10px">Your details: we keep only your first name, age and email address, and use them only for the test. To give you the test version, we add your Gmail address to TOMfit's private tester list on Google Play, which Google handles under its own privacy policy. We delete your details on request, or 30 days after the test ends. <a href="/legal#privacy">Privacy &amp; tester terms</a></p>
     </div>
     <div class="qrbox">
@@ -335,6 +334,7 @@ testpage = f'''<main id="main" class="pg home">
       <div style="font-size:17px;line-height:1.45">Scan with your phone camera,<br>or tap the button:</div>
       <a class="btn y" href="{MAILTO}">Register as a tester</a>
       <div style="font-size:15px;color:#33496b;line-height:1.45">You need an Android phone and a Google (Gmail) account.<br>Places are limited.</div>
+      <p class="why"><b>We value your feedback.</b> Your contribution will help us improve the TOMfit app. Testing takes 2 weeks. As our thank you, you become a <b>Founding Friend of TOMfit</b> and receive a full year's subscription free of charge.</p>
     </div>
   </div>
 </section>

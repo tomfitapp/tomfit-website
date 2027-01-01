@@ -72,7 +72,7 @@ main.pg{max-width:1200px;margin:0 auto;padding:44px 32px 64px;display:flex;flex-
 .testers{border:3px solid #f5c400;border-radius:28px;padding:44px;scroll-margin-top:12px}
 .tcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px}
 .tcols>div:first-child{display:flex;flex-direction:column;gap:18px}
-.tag{align-self:flex-start;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0b4ba8;background:#fff3bf;border-radius:999px;padding:6px 14px}
+.tag{align-self:flex-start;font-size:17px;font-weight:700;color:#0b4ba8;background:#fff3bf;border-radius:999px;padding:6px 14px}
 .bigh{margin:0;font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-.02em;color:#0b3a85}
 .bigh .fit{background:#f5c400;border-radius:8px;padding:0 6px;margin-left:2px}
 .bigh .b{color:#0b4ba8}
@@ -84,6 +84,8 @@ main.pg{max-width:1200px;margin:0 auto;padding:44px 32px 64px;display:flex;flex-
 .step b{font-size:18px}.step div div{font-size:16px;line-height:1.45;margin-top:4px}
 .why{font-size:17px;line-height:1.5;background:#fff8d6;border-radius:14px;padding:14px 18px}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:18px;background:#f2f7ff;border-radius:22px;padding:30px;text-align:center}
+.hl{background:#fff0a8;border-radius:6px;padding:2px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qrbox .why{text-align:left}
 .qrbox img{width:240px;height:240px;border:3px solid #0b4ba8;border-radius:18px;background:#fff}
 .qrbox .btn{font-size:20px;padding:16px 28px;min-width:240px}
 .sechd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
